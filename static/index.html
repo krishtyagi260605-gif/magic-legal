@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic Legal — AI Legal Document Generator</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* Design Tokens & Theme Configuration */
+    :root {
+      --bg-primary: #0F1626;
+      --bg-secondary: #1B2430;
+      --bg-tertiary: #252D3A;
+      --accent-gold: #D4AF37;
+      --accent-gold-hover: #AA840A;
+      --accent-gold-light: rgba(212, 175, 55, 0.15);
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --text-dark: #111827;
+      --border-color: #2F3B50;
+      --error-color: #EF4444;
+      --success-color: #10B981;
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+      --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: 'Outfit', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Elegant Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-gold);
+    }
+
+    /* Header Navigation styling */
+    header {
+      background: rgba(27, 36, 48, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--accent-gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      background: linear-gradient(135deg, var(--accent-gold), #AA840A);
+      color: var(--bg-primary);
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-name span {
+      color: var(--accent-gold);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold-light);
+      color: var(--accent-gold);
+    }
+
+    /* Main Content Layout */
+    .app-container {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 968px) {
+      .app-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Panels Layout styling */
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.75rem;
+    }
+
+    .card-title i {
+      color: var(--accent-gold);
+    }
+
+    /* Forms styling */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .required-star {
+      color: var(--error-color);
+      margin-left: 2px;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      transition: var(--transition-smooth);
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* Generate Button styling */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-gold), #B89025);
+      color: var(--bg-primary);
+      border: none;
+      padding: 0.9rem 1.8rem;
+      border-radius: 6px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      transition: var(--transition-smooth);
+      margin-top: 1rem;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #E5C583, var(--accent-gold));
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary:disabled {
+      background: var(--bg-tertiary);
+      color: var(--text-muted);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+      border: 1px solid var(--border-color);
+    }
+
+    /* Editor / Document Draft Area styling */
+    .draft-container {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-bottom: none;
+      padding: 0.5rem 1rem;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+    }
+
+    .editor-status {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .editor-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .editor-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+    }
+
+    .editor-btn:hover {
+      color: var(--accent-gold);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .editor-textarea {
+      flex: 1;
+      width: 100%;
+      min-height: 420px;
+      background: #121820;
+      color: #ECEFF4;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      border: 1px solid var(--border-color);
+      border-bottom-left-radius: 6px;
+      border-bottom-right-radius: 6px;
+      padding: 1.5rem;
+      resize: none;
+      outline: none;
+      transition: var(--transition-smooth);
+    }
+
+    .editor-textarea:focus {
+      border-color: var(--accent-gold);
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    /* History Slider Drawer */
+    .drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition-smooth);
+    }
+
+    .drawer-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 420px;
+      max-width: 100%;
+      height: 100vh;
+      background: var(--bg-secondary);
+      border-left: 2px solid var(--accent-gold);
+      z-index: 1001;
+      padding: 2rem;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.active {
+      right: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .drawer-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .drawer-close {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .drawer-close:hover {
+      color: var(--accent-gold);
+    }
+
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .history-card {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+      cursor: pointer;
+      position: relative;
+      transition: var(--transition-smooth);
+    }
+
+    .history-card:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-2px);
+      background: rgba(212, 175, 55, 0.03);
+    }
+
+    .history-card-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .history-card-type {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--accent-gold);
+    }
+
+    .history-card-date {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .history-card-title {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 280px;
+    }
+
+    .history-card-actions {
+      position: absolute;
+      bottom: 0.75rem;
+      right: 0.75rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .history-btn-delete {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      padding: 0.25rem;
+    }
+
+    .history-btn-delete:hover {
+      color: var(--error-color);
+    }
+
+    /* Toasts/Notifications */
+    .toast-container {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .toast {
+      background: var(--bg-secondary);
+      border-left: 4px solid var(--accent-gold);
+      color: var(--text-main);
+      padding: 1rem 1.5rem;
+      border-radius: 6px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 300px;
+      transform: translateX(120%);
+      transition: var(--transition-smooth);
+    }
+
+    .toast.show {
+      transform: translateX(0);
+    }
+
+    .toast.success {
+      border-left-color: var(--success-color);
+    }
+
+    .toast.error {
+      border-left-color: var(--error-color);
+    }
+
+    /* Loading Overlay styling */
+    .loading-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 22, 38, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition-smooth);
+    }
+
+    .loading-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .spinner {
+      border: 4px solid rgba(212, 175, 55, 0.1);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border-left-color: var(--accent-gold);
+      animation: spin 1s linear infinite;
+      margin-bottom: 1.5rem;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .loading-status {
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      color: var(--accent-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .loading-subtext {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Welcome/Empty state styling */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      min-height: 380px;
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state-icon {
+      font-size: 4rem;
+      color: var(--border-color);
+      margin-bottom: 1.5rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .empty-state-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+    }
+
+    /* Disclaimer tag in Editor */
+    .disclaimer-box {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px dashed rgba(239, 68, 68, 0.3);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: #F87171;
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+    }
+
+    .disclaimer-box i {
+      margin-top: 2px;
+    }
+
+    /* Footer Credits */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer span {
+      color: var(--accent-gold);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-logo"><i class="fa-solid fa-gavel"></i></div>
+        <div class="brand-name">Magic<span>Legal</span></div>
+      </a>
+      <div class="nav-actions">
+        <button class="btn-secondary" id="history-toggle-btn">
+          <i class="fa-solid fa-folder-open"></i> Draft History
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Space -->
+  <main class="app-container">
+    
+    <!-- Left Panel: Questionnaire & Configuration -->
+    <section class="card" id="form-card">
+      <h2 class="card-title"><i class="fa-solid fa-square-poll-horizontal"></i> Document Questionnaire</h2>
+      
+      <div class="form-group">
+        <label for="template-select">Select Document Template <span class="required-star">*</span></label>
+        <select id="template-select">
+          <option value="" disabled selected>-- Choose a legal template --</option>
+        </select>
+      </div>
+
+      <!-- Dynamic Form Target Container -->
+      <form id="dynamic-form" style="display: none;">
+        <div id="questions-container"></div>
+        <button type="submit" class="btn-primary" id="generate-btn">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Generate AI Draft
+        </button>
+      </form>
+
+      <!-- Placeholder before selection -->
+      <div id="form-placeholder" class="empty-state">
+        <div class="empty-state-icon"><i class="fa-solid fa-file-contract"></i></div>
+        <h3 class="empty-state-title">Select a Document Template</h3>
+        <p>Choose one of the predefined legal categories above to compile your personalized questionnaire.</p>
+      </div>
+    </section>
+
+    <!-- Right Panel: Draft Editor -->
+    <section class="card" id="editor-card">
+      <!-- Loading Screen Overlay -->
+      <div class="loading-overlay" id="loading-overlay">
+        <div class="spinner"></div>
+        <div class="loading-status" id="loading-status">Drafting document...</div>
+        <div class="loading-subtext">Compiling clauses and preparing Indian legal terminology</div>
+      </div>
+
+      <h2 class="card-title"><i class="fa-solid fa-file-signature"></i> Legal Agreement Draft</h2>
+
+      <div class="draft-container" id="draft-container" style="display: none;">
+        <div class="editor-toolbar">
+          <div class="editor-status" id="editor-status">
+            <i class="fa-solid fa-circle-check" style="color: var(--success-color)"></i> Draft Generated Successfully
+          </div>
+          <div class="editor-actions">
+            <button class="editor-btn" id="copy-btn" title="Copy Text">
+              <i class="fa-solid fa-copy"></i>
+            </button>
+          </div>
+        </div>
+        
+        <textarea class="editor-textarea" id="editor-textarea" spellcheck="false"></textarea>
+        
+        <div class="disclaimer-box">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <div>
+            <strong>Disclaimer:</strong> This is an AI-generated draft. Please have it reviewed by a qualified lawyer before use.
+          </div>
+        </div>
+
+        <button class="btn-primary" id="download-pdf-btn">
+          <i class="fa-solid fa-file-pdf"></i> Download Styled PDF
+        </button>
+      </div>
+
+      <!-- Welcome State (Visible when no draft generated) -->
+      <div id="editor-placeholder" class="empty-state">
+        <div class="empty-state-icon"><i class="fa-solid fa-signature"></i></div>
+        <h3 class="empty-state-title">No Draft Loaded</h3>
+        <p>Complete the questionnaire on the left and click "Generate AI Draft" to create your customized contract, or load a draft from your History.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Slider Drawer for History -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <h3 class="drawer-title"><i class="fa-solid fa-clock-rotate-left"></i> Saved Drafts</h3>
+      <button class="drawer-close" id="drawer-close-btn">&times;</button>
+    </div>
+    <div class="drawer-list" id="drawer-list">
+      <!-- Dynamic history cards loaded here -->
+    </div>
+  </div>
+
+  <!-- Toasts Notification target -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Bottom Page Footer -->
+  <footer>
+    <p>&copy; 2026 <span>Magic Legal</span>. Powered by FastAPI, ReportLab & AI. Crafted for Legal Excellence.</p>
+  </footer>
+
+  <!-- Frontend Javascript Orchestrator -->
+  <script>
+    // State store
+    let templatesData = [];
+    let currentTemplate = null;
+    let activeDocId = null;
+
+    // Element bindings
+    const templateSelect = document.getElementById('template-select');
+    const dynamicForm = document.getElementById('dynamic-form');
+    const questionsContainer = document.getElementById('questions-container');
+    const formPlaceholder = document.getElementById('form-placeholder');
+    
+    const draftContainer = document.getElementById('draft-container');
+    const editorPlaceholder = document.getElementById('editor-placeholder');
+    const editorTextarea = document.getElementById('editor-textarea');
+    const editorStatus = document.getElementById('editor-status');
+    const copyBtn = document.getElementById('copy-btn');
+    const downloadPdfBtn = document.getElementById('download-pdf-btn');
+    
+    const loadingOverlay = document.getElementById('loading-overlay');
+    const loadingStatus = document.getElementById('loading-status');
+    
+    const historyToggleBtn = document.getElementById('history-toggle-btn');
+    const drawerOverlay = document.getElementById('drawer-overlay');
+    const drawer = document.getElementById('drawer');
+    const drawerCloseBtn = document.getElementById('drawer-close-btn');
+    const drawerList = document.getElementById('drawer-list');
+    
+    const toastContainer = document.getElementById('toast-container');
+
+    // Show alert notifications
+    function showToast(message, type = 'info') {
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      
+      let icon = 'fa-circle-info';
+      if (type === 'success') icon = 'fa-circle-check';
+      if (type === 'error') icon = 'fa-circle-exclamation';
+      
+      toast.innerHTML = `
+        <i class="fa-solid ${icon}"></i>
+        <div>${message}</div>
+      `;
+      
+      toastContainer.appendChild(toast);
+      
+      // Trigger animations
+      setTimeout(() => toast.classList.add('show'), 50);
+      
+      // Dismiss after 4s
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+      }, 4000);
+    }
+
+    // Load templates configuration from API
+    async function loadTemplates() {
+      try {
+        const response = await fetch('/api/templates');
+        if (!response.ok) throw new Error("Failed to fetch templates");
+        templatesData = await response.json();
+        
+        // Populate select list
+        templatesData.forEach(tmpl => {
+          const opt = document.createElement('option');
+          opt.value = tmpl.id;
+          opt.textContent = tmpl.title;
+          templateSelect.appendChild(opt);
+        });
+      } catch (err) {
+        showToast("Error loading document templates: " + err.message, "error");
+      }
+    }
+
+    // Dynamically render inputs based on selected template
+    function renderQuestionnaire(templateId) {
+      currentTemplate = templatesData.find(t => t.id === templateId);
+      if (!currentTemplate) return;
+      
+      questionsContainer.innerHTML = '';
+      
+      currentTemplate.questions.forEach(q => {
+        const group = document.createElement('div');
+        group.className = 'form-group';
+        
+        const label = document.createElement('label');
+        label.setAttribute('for', q.id);
+        label.innerHTML = `${q.label} ${q.required ? '<span class="required-star">*</span>' : ''}`;
+        group.appendChild(label);
+        
+        let input;
+        if (q.type === 'textarea') {
+          input = document.createElement('textarea');
+          input.rows = 3;
+        } else {
+          input = document.createElement('input');
+          input.type = q.type;
+        }
+        
+        input.id = q.id;
+        input.name = q.id;
+        input.placeholder = q.placeholder || '';
+        input.required = q.required || false;
+        
+        group.appendChild(input);
+        questionsContainer.appendChild(group);
+      });
+      
+      // Show form, hide initial loading placeholder
+      formPlaceholder.style.display = 'none';
+      dynamicForm.style.display = 'block';
+    }
+
+    // Handle template dropdown selection change
+    templateSelect.addEventListener('change', (e) => {
+      renderQuestionnaire(e.target.value);
+    });
+
+    // Form submission (Generate AI Draft)
+    dynamicForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentTemplate) return;
+      
+      const answers = {};
+      currentTemplate.questions.forEach(q => {
+        const input = document.getElementById(q.id);
+        if (input && input.value.trim() !== '') {
+          answers[q.id] = input.value.trim();
+        }
+      });
+      
+      // Show loading overlay
+      loadingStatus.textContent = "Drafting document...";
+      loadingOverlay.classList.add('active');
+      
+      try {
+        const response = await fetch('/api/generate-document', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            document_type: currentTemplate.id,
+            answers: answers
+          })
+        });
+        
+        const data = await response.json();
+        
+        if (!response.ok) {
+          throw new Error(data.detail || "Draft generation failed.");
+        }
+        
+        // Load draft text into editor
+        activeDocId = data.id;
+        editorTextarea.value = data.generated_text;
+        editorStatus.innerHTML = `<i class="fa-solid fa-circle-check" style="color: var(--success-color)"></i> Draft Generated: ${data.title}`;
+        
+        // Reveal editor
+        editorPlaceholder.style.display = 'none';
+        draftContainer.style.display = 'flex';
+        
+        showToast("Agreement drafted successfully!", "success");
+        loadHistory(); // Reload history items
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        loadingOverlay.classList.remove('active');
+      }
+    });
+
+    // Download PDF event
+    downloadPdfBtn.addEventListener('click', async () => {
+      const text = editorTextarea.value;
+      if (!text.trim()) {
+        showToast("Document text cannot be empty", "error");
+        return;
+      }
+      
+      loadingStatus.textContent = "Compiling styled PDF...";
+      loadingOverlay.classList.add('active');
+      
+      try {
+        const response = await fetch('/api/download-pdf', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: text })
+        });
+        
+        if (!response.ok) {
+          const data = await response.json();
+          throw new Error(data.detail || "PDF compilation failed.");
+        }
+        
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Draft_${currentTemplate ? currentTemplate.id : 'document'}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        
+        showToast("PDF downloaded successfully!", "success");
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        loadingOverlay.classList.remove('active');
+      }
+    });
+
+    // Copy to clipboard helper
+    copyBtn.addEventListener('click', () => {
+      editorTextarea.select();
+      document.execCommand('copy');
+      window.getSelection().removeAllRanges();
+      
+      showToast("Copied draft text to clipboard", "success");
+    });
+
+    // Fetch and draw History sidebar
+    async function loadHistory() {
+      try {
+        const response = await fetch('/api/history');
+        if (!response.ok) throw new Error("Failed to load history list");
+        const list = await response.json();
+        
+        drawerList.innerHTML = '';
+        
+        if (list.length === 0) {
+          drawerList.innerHTML = `
+            <div style="text-align: center; color: var(--text-muted); margin-top: 2rem;">
+              <i class="fa-solid fa-folder-open" style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--border-color)"></i>
+              <p>No saved drafts found.</p>
+            </div>
+          `;
+          return;
+        }
+        
+        list.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'history-card';
+          
+          const createdDate = new Date(item.created_at).toLocaleDateString(undefined, {
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+          
+          card.innerHTML = `
+            <div class="history-card-header">
+              <span class="history-card-type">${item.title}</span>
+              <span class="history-card-date">${createdDate}</span>
+            </div>
+            <div class="history-card-title">ID #${item.id} — AI Draft</div>
+            <div class="history-card-actions">
+              <button class="history-btn-delete" data-id="${item.id}" title="Delete Draft">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          `;
+          
+          // Click to load details
+          card.addEventListener('click', (e) => {
+            // Prevent load click when delete button clicked
+            if (e.target.closest('.history-btn-delete')) return;
+            loadHistoryDetail(item.id);
+          });
+          
+          // Delete button binding
+          const deleteBtn = card.querySelector('.history-btn-delete');
+          deleteBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            deleteHistoryItem(item.id);
+          });
+          
+          drawerList.appendChild(card);
+        });
+      } catch (err) {
+        console.error("History fetch error:", err);
+      }
+    }
+
+    // Load detailed history item into Editor
+    async function loadHistoryDetail(docId) {
+      loadingStatus.textContent = "Loading saved draft...";
+      loadingOverlay.classList.add('active');
+      
+      try {
+        const response = await fetch(`/api/history/${docId}`);
+        if (!response.ok) throw new Error("Could not retrieve document detail.");
+        const data = await response.json();
+        
+        activeDocId = data.id;
+        editorTextarea.value = data.generated_text;
+        editorStatus.innerHTML = `<i class="fa-solid fa-circle-check" style="color: var(--success-color)"></i> Loaded from History: ${data.title}`;
+        
+        // Auto-select template select value
+        const found = templatesData.find(t => t.id === data.document_type);
+        if (found) {
+          templateSelect.value = data.document_type;
+          renderQuestionnaire(data.document_type);
+          
+          // Pre-populate fields with historical answers
+          for (const [key, val] of Object.entries(data.answers)) {
+            const input = document.getElementById(key);
+            if (input) input.value = val;
+          }
+        }
+        
+        // Show Editor and hide drawer
+        editorPlaceholder.style.display = 'none';
+        draftContainer.style.display = 'flex';
+        closeDrawer();
+        showToast("Draft loaded successfully", "success");
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        loadingOverlay.classList.remove('active');
+      }
+    }
+
+    // Delete a history record
+    async function deleteHistoryItem(docId) {
+      if (!confirm("Are you sure you want to delete this saved draft?")) return;
+      
+      try {
+        const response = await fetch(`/api/history/${docId}`, { method: 'DELETE' });
+        if (!response.ok) throw new Error("Delete operation failed.");
+        
+        showToast("Draft deleted from history", "success");
+        
+        // If current active doc is deleted, reset the editor placeholder
+        if (activeDocId === docId) {
+          activeDocId = null;
+          draftContainer.style.display = 'none';
+          editorPlaceholder.style.display = 'flex';
+        }
+        
+        loadHistory();
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    // Slider Drawer Toggle Functions
+    function openDrawer() {
+      drawer.classList.add('active');
+      drawerOverlay.classList.add('active');
+      loadHistory();
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('active');
+      drawerOverlay.classList.remove('active');
+    }
+
+    historyToggleBtn.addEventListener('click', openDrawer);
+    drawerCloseBtn.addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', closeDrawer);
+
+    // Bootstrap Initialization
+    document.addEventListener('DOMContentLoaded', () => {
+      loadTemplates();
+      loadHistory();
+    });
+  </script>
+</body>
+</html>

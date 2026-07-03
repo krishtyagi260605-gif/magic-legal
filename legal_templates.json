@@ -1,0 +1,235 @@
+{
+  "rent_agreement": {
+    "title": "Rent Agreement (11-Month)",
+    "description": "Standard residential rent agreement for 11 months, structured under Indian law.",
+    "questions": [
+      {
+        "id": "landlord_name",
+        "label": "Landlord Full Name",
+        "type": "text",
+        "placeholder": "e.g., Rajesh Sharma",
+        "required": true
+      },
+      {
+        "id": "tenant_name",
+        "label": "Tenant Full Name",
+        "type": "text",
+        "placeholder": "e.g., Amit Kumar Verma",
+        "required": true
+      },
+      {
+        "id": "property_address",
+        "label": "Property Address",
+        "type": "textarea",
+        "placeholder": "Complete address of the rental property including flat/house no., floor, building, locality, city, and state.",
+        "required": true
+      },
+      {
+        "id": "rent_amount",
+        "label": "Monthly Rent Amount (INR)",
+        "type": "number",
+        "placeholder": "e.g., 18000",
+        "required": true
+      },
+      {
+        "id": "security_deposit",
+        "label": "Security Deposit (INR)",
+        "type": "number",
+        "placeholder": "e.g., 50000",
+        "required": true
+      },
+      {
+        "id": "start_date",
+        "label": "Agreement Start Date",
+        "type": "date",
+        "placeholder": "",
+        "required": true
+      },
+      {
+        "id": "special_clauses",
+        "label": "Special Clauses / Notes (Optional)",
+        "type": "textarea",
+        "placeholder": "e.g., Tenant is not allowed to keep pets. Painting charge of 1 month rent will be deducted upon vacating.",
+        "required": false
+      }
+    ]
+  },
+  "nda": {
+    "title": "Non-Disclosure Agreement (NDA)",
+    "description": "Confidentiality agreement to protect proprietary information between two parties.",
+    "questions": [
+      {
+        "id": "party_a_name",
+        "label": "Disclosing Party (Party A)",
+        "type": "text",
+        "placeholder": "e.g., Acme Technologies Pvt. Ltd.",
+        "required": true
+      },
+      {
+        "id": "party_b_name",
+        "label": "Receiving Party (Party B)",
+        "type": "text",
+        "placeholder": "e.g., Rohan Kapoor",
+        "required": true
+      },
+      {
+        "id": "purpose",
+        "label": "Purpose of Disclosure",
+        "type": "textarea",
+        "placeholder": "e.g., Exploring a business relationship, sharing proprietary software source code, or evaluating business partnership.",
+        "required": true
+      },
+      {
+        "id": "duration_years",
+        "label": "Confidentiality Period (in years)",
+        "type": "number",
+        "placeholder": "e.g., 3",
+        "required": true
+      },
+      {
+        "id": "jurisdiction",
+        "label": "Jurisdiction (City/State)",
+        "type": "text",
+        "placeholder": "e.g., New Delhi, Delhi",
+        "required": true
+      }
+    ]
+  },
+  "service_agreement": {
+    "title": "Service Agreement",
+    "description": "Contract defining services, payment terms, and deliverables between a provider and client.",
+    "questions": [
+      {
+        "id": "provider_name",
+        "label": "Service Provider Name",
+        "type": "text",
+        "placeholder": "e.g., PixelCraft Solutions",
+        "required": true
+      },
+      {
+        "id": "client_name",
+        "label": "Client Name",
+        "type": "text",
+        "placeholder": "e.g., Apex Retail Group",
+        "required": true
+      },
+      {
+        "id": "service_description",
+        "label": "Description of Services",
+        "type": "textarea",
+        "placeholder": "Detail the services, deliverables, and scope of work to be performed.",
+        "required": true
+      },
+      {
+        "id": "payment_terms",
+        "label": "Payment Terms (Amount & Schedule)",
+        "type": "textarea",
+        "placeholder": "e.g., INR 75,000 to be paid within 15 days of invoice date, milestones of 50% advance and 50% completion.",
+        "required": true
+      },
+      {
+        "id": "contract_duration",
+        "label": "Duration of Contract",
+        "type": "text",
+        "placeholder": "e.g., 6 months from the date of execution",
+        "required": true
+      }
+    ]
+  },
+  "employment_offer": {
+    "title": "Employment Offer Letter",
+    "description": "Offer of employment detailing position, salary structure, and probation terms.",
+    "questions": [
+      {
+        "id": "company_name",
+        "label": "Company Name",
+        "type": "text",
+        "placeholder": "e.g., Innovate Digital India Pvt. Ltd.",
+        "required": true
+      },
+      {
+        "id": "employee_name",
+        "label": "Employee Name",
+        "type": "text",
+        "placeholder": "e.g., Siddharth Sen",
+        "required": true
+      },
+      {
+        "id": "position",
+        "label": "Job Title / Position",
+        "type": "text",
+        "placeholder": "e.g., Senior Software Engineer",
+        "required": true
+      },
+      {
+        "id": "salary",
+        "label": "Annual CTC Salary Package (INR)",
+        "type": "text",
+        "placeholder": "e.g., INR 12,00,000 per annum",
+        "required": true
+      },
+      {
+        "id": "start_date",
+        "label": "Start Date / Joining Date",
+        "type": "date",
+        "placeholder": "",
+        "required": true
+      },
+      {
+        "id": "probation_period",
+        "label": "Probation Period",
+        "type": "text",
+        "placeholder": "e.g., 3 months from the date of joining",
+        "required": true
+      }
+    ]
+  },
+  "partnership_deed": {
+    "title": "Partnership Deed",
+    "description": "Legal deed to formulate a partnership business between two partners under Indian Partnership Act.",
+    "questions": [
+      {
+        "id": "partner1_name",
+        "label": "Partner 1 Full Name",
+        "type": "text",
+        "placeholder": "e.g., Vikram Aditya Goel",
+        "required": true
+      },
+      {
+        "id": "partner2_name",
+        "label": "Partner 2 Full Name",
+        "type": "text",
+        "placeholder": "e.g., Devendra Nath Chawla",
+        "required": true
+      },
+      {
+        "id": "business_name",
+        "label": "Proposed Business Name",
+        "type": "text",
+        "placeholder": "e.g., Goel & Chawla Associates",
+        "required": true
+      },
+      {
+        "id": "nature_of_business",
+        "label": "Nature of Business",
+        "type": "textarea",
+        "placeholder": "e.g., Real estate advisory and property management consultancy services.",
+        "required": true
+      },
+      {
+        "id": "profit_ratio",
+        "label": "Profit Sharing Ratio",
+        "type": "text",
+        "placeholder": "e.g., 50:50 or 60% to Partner 1 and 40% to Partner 2",
+        "required": true
+      },
+      {
+        "id": "capital_contribution",
+        "label": "Capital Contribution (INR)",
+        "type": "textarea",
+        "placeholder": "e.g., Partner 1: INR 5,00,000; Partner 2: INR 5,00,000",
+        "required": true
+      }
+    ]
+  }
+}
